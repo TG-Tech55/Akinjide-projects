@@ -1,5 +1,5 @@
 $kind: http-request
-url: localhost/Akinjide-projects/clincore.com/doctor/fetch-all-doctor.php
+url: localhost/Akinjide-projects/clincore.com/admin/doctor/fetch-all-doctor.php
 method: POST
 body:
   type: formdata

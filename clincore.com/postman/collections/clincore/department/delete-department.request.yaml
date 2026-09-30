@@ -1,5 +1,5 @@
 $kind: http-request
-url: localhost/Akinjide-projects/clincore.com/department/delete-department.php
+url: localhost/Akinjide-projects/clincore.com/admin/department/delete-department.php
 method: POST
 body:
   type: formdata

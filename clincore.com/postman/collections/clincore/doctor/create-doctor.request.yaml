@@ -1,37 +1,37 @@
 $kind: http-request
-url: localhost/Akinjide-projects/clincore.com/doctor/create-doctor.php
+url: localhost/Akinjide-projects/clincore.com/admin/doctor/create-doctor.php
 method: POST
 body:
   type: formdata
   content:
     - type: text
       key: name
-      value: Dr. Olivia Martinez
+      value: Dr. Petra Winsburry
       description: ""
       disabled: false
     - type: text
       key: emailAddress
-      value: olivia@gmail.com
+      value: petra@gmail.com
       description: ""
       disabled: false
     - type: text
       key: phone
-      value: "090222222222"
+      value: "07044444444"
       description: ""
       disabled: false
     - type: text
       key: password
-      value: olivia
+      value: petra
       description: ""
       disabled: false
     - type: text
       key: specialist
-      value: Heart Specialist
+      value: Routine Check-Ups
       description: ""
       disabled: false
     - type: text
       key: departmentId
-      value: DEPARTMENT20260923025853
+      value: DEPARTMENT20260923025713
       description: ""
       disabled: false
     - type: text

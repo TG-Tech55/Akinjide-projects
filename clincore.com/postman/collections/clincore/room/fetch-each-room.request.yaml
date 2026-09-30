@@ -1,7 +1,12 @@
 $kind: http-request
-url: localhost/Akinjide-projects/clincore.com/room/fetch-each-room.php
+url: localhost/Akinjide-projects/clincore.com/admin/room/fetch-each-room.php
 method: POST
 body:
   type: formdata
-  content: []
+  content:
+    - type: text
+      key: roomId
+      value: ROOM20260928034918
+      description: ""
+      disabled: false
 order: 2536793995161723

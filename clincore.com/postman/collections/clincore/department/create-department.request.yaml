@@ -1,5 +1,5 @@
 $kind: http-request
-url: localhost/Akinjide-projects/clincore.com/department/create-department.php
+url: localhost/Akinjide-projects/clincore.com/admin/department/create-department.php
 method: POST
 body:
   type: formdata

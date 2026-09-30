@@ -1,7 +1,52 @@
 $kind: http-request
-url: localhost/Akinjide-projects/clincore.com/patient/create-patient.php
+url: localhost/Akinjide-projects/clincore.com/admin/patient/create-patient.php
 method: POST
 body:
   type: formdata
-  content: []
+  content:
+    - type: text
+      key: name
+      value: Caren G. Simpson
+      description: ""
+      disabled: false
+    - type: text
+      key: emailAddress
+      value: caren@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: ""
+      description: ""
+      disabled: false
+    - type: text
+      key: phone
+      value: ""
+      description: ""
+      disabled: false
+    - type: text
+      key: address
+      value: ""
+      description: ""
+      disabled: false
+    - type: text
+      key: treatment
+      value: ""
+      description: ""
+      disabled: false
+    - type: text
+      key: doctorId
+      value: ""
+      description: ""
+      disabled: false
+    - type: text
+      key: roomId
+      value: ""
+      description: ""
+      disabled: false
+    - type: text
+      key: statusId
+      value: A
+      description: ""
+      disabled: false
 order: 1790250604430
