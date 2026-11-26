@@ -1,0 +1,37 @@
+$kind: http-request
+url: localhost/Akinjide-projects/clincore.com/admin/staff/create-staff.php
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: Akinpelu Olusola
+      description: ""
+      disabled: false
+    - type: text
+      key: emailAddress
+      value: akinpelus@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: olusola
+      description: ""
+      disabled: false
+    - type: text
+      key: phone
+      value: "08144901785"
+      description: ""
+      disabled: false
+    - type: text
+      key: statusId
+      value: A
+      description: ""
+      disabled: false
+    - type: text
+      key: roleId
+      value: "1"
+      description: ""
+      disabled: false
+order: 1791469446865

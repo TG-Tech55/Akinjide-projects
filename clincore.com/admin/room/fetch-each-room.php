@@ -43,10 +43,9 @@ $response = [
     'message' => "ROOM FETCH SUCCESSFUL",
     'data' => [
         'roomId' => $roomData['room_id'],
-        'Name' => $roomData['room_name'],
+        'roomName' => $roomData['room_name'],
         'capacity' => $roomData['capacity'],
         'statusId' => $roomData['status_id'],
-        'statusName' => $roomData['status_name'],
         'createdAt' => $roomData['created_at'],
         'updatedAt' => $roomData['updated_at']
     ]

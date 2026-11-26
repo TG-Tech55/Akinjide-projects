@@ -22,7 +22,7 @@ if (!filter_var($emailAddress, FILTER_VALIDATE_EMAIL)) {
     goto end;
 }
 
-$emailCheck = mysqli_query($conn, "SELECT * FROM user_tab WHERE email = '$emailAddress' LIMIT 1") or die(mysqli_error($conn));
+$emailCheck = mysqli_query($conn, "SELECT * FROM staff_tab WHERE `email_address` = '$emailAddress' LIMIT 1") or die(mysqli_error($conn));
 if (mysqli_num_rows($emailCheck) == 0) {
     $response = [
         'success' => false,
@@ -31,19 +31,22 @@ if (mysqli_num_rows($emailCheck) == 0) {
     goto end;
 }
 
-$userData = mysqli_fetch_assoc($emailCheck);
-$userId = $userData['user_id'];
-$emailAddress = $userData['email'];
+$staffData = mysqli_fetch_assoc($emailCheck);
+$staffId = $staffData['staff_id'];
+$emailAddress = $staffData['email_address'];
+$name = $staffData['name'];
 
 $resetotp = rand(100000, 999999); // Generate a random 6-digit reset otp
+  require_once __DIR__ .'/../../config/mail/user/sent-otp-to-mail.php';
 
-mysqli_query($conn, "UPDATE user_tab SET reset_otp='$resetotp', updated_at=NOW() WHERE user_id = '$userId'") or die(mysqli_error($conn));
+
+mysqli_query($conn, "UPDATE staff_tab SET reset_otp='$resetotp', updated_at=NOW() WHERE staff_id = '$staffId'") or die(mysqli_error($conn));
 
 $response = [
     'success' => true,
     'message' => "RESET OTP GENERATED SUCCESSFULLY",
     'data' => [
-        'userId' => $userId,
+        'staffId' => $staffId,
         'resetotp' => $resetotp,
         'emailAddress' => $emailAddress
     ]

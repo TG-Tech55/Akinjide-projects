@@ -1,0 +1,7 @@
+$kind: http-request
+url: localhost/Akinjide-projects/clincore.com/patient/patient sign-up/patient-delete.php
+method: POST
+body:
+  type: formdata
+  content: []
+order: 4351796572879794

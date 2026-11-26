@@ -5,7 +5,7 @@
 
 $doctorId = trim($_POST['doctorId']);
 
-$checkDoctorQuery = mysqli_query($conn, "SELECT * FROM doctor_tab WHERE doctor_id = '$doctorId'") or die(mysqli_error($conn));
+$checkdoctorQuery = mysqli_query($conn, "SELECT * FROM doctor_tab WHERE doctor_id = '$doctorId'") or die(mysqli_error($conn));
 
 if ($doctorId == '') {
     $response = [
@@ -16,7 +16,7 @@ if ($doctorId == '') {
 
 }
 
-if (mysqli_num_rows($checkDoctorQuery) == 0) {
+if (mysqli_num_rows($checkdoctorQuery) == 0) {
     $response = [
         'success' => false,
         'message' => 'DOCTOR NOT FOUND'
@@ -26,9 +26,9 @@ if (mysqli_num_rows($checkDoctorQuery) == 0) {
 }
 
 
-  $fetchEachDoctorQuery = mysqli_query($conn, "SELECT * FROM doctor_tab WHERE doctor_id = '$doctorId'") or die(mysqli_error($conn));
+  $fetchEachdoctorQuery = mysqli_query($conn, "SELECT * FROM doctor_tab WHERE doctor_id = '$doctorId'") or die(mysqli_error($conn));
   
-  while ($fetchdata = mysqli_fetch_assoc($fetchEachDoctorQuery)) {
+  while ($fetchdata = mysqli_fetch_assoc($fetchEachdoctorQuery)) {
     $response = [
     'success' => true,
     'mesagge' => "DOCTOR FETCH SUCCESSFULLY",
@@ -37,21 +37,19 @@ if (mysqli_num_rows($checkDoctorQuery) == 0) {
    ];
 }
 
-$fetchEachDoctorQuery = mysqli_query($conn, "SELECT doctor_tab.*, status_tab.status_name FROM doctor_tab, status_tab WHERE doctor_tab.status_id = status_tab.status_id AND doctor_tab.doctor_id = '$doctorId'") or die(mysqli_error($conn));
-$doctorData = mysqli_fetch_assoc($fetchEachDoctorQuery);
+$fetchEachdoctorQuery = mysqli_query($conn, "SELECT doctor_tab.*, status_tab.status_name FROM doctor_tab, status_tab WHERE doctor_tab.status_id = status_tab.status_id AND doctor_tab.doctor_id = '$doctorId'") or die(mysqli_error($conn));
+$doctorData = mysqli_fetch_assoc($fetchEachdoctorQuery);
 
 $response = [
     'success' => true,
     'message' => "DOCTOR FETCH SUCCESSFUL",
     'data' => [
         'doctorId' => $doctorData['doctor_id'],
-        'firstName' => $doctorData['first_name'],
-        'lastName' => $doctorData['last_name'],
+        'name' => $doctorData['name'],
         'emailAddress' => $doctorData['email_address'],
-        'phoneNumber' => $doctorData['phone'],
+        'phone' => $doctorData['phone'],
         'statusId' => $doctorData['status_id'],
         'statusName' => $doctorData['status_name'],
-        'password' => $doctorData['password'],
         'createdAt' => $doctorData['created_at'],
         'updatedAt' => $doctorData['updated_at']
     ]

@@ -3,18 +3,17 @@
 <?php
 // DECLERATION OF VARIABLE
 
-$name = trim($_POST['name']);
+$doctorName = trim($_POST['doctorName']);
 $emailAddress = trim($_POST['emailAddress']);
 $phone = trim($_POST['phone']);
-$password = $_POST['password'];
-$specialist = trim($_POST['specialist']);
+$specialistId = trim($_POST['specialistId']);
 $departmentId = trim($_POST['departmentId']);
 $statusId = trim($_POST['statusId']);
 
 
 
 
-if ($name == '') {
+if ($doctorName == '') {
     $response = [
         'success' => false,
         'message' => "FULL NAME IS REQUIRED, Kindly fill in the full name to continue"
@@ -47,19 +46,10 @@ if ($phone == '') {
     goto end;
 }
 
-
-if ($password == '') {
+if ($specialistId == '') {
     $response = [
         'success' => false,
-        'message' => "PASSWORD IS REQUIRED, Kindly fill in the password to continue"
-    ];
-    goto end;
-}
-
-if ($specialist == '') {
-    $response = [
-        'success' => false,
-        'message' => "SPECIALIST IS REQUIRED, Kindly fill in the specialist to continue"
+        'message' => "SPECIALIST ID IS REQUIRED, Kindly fill in the specialist id to continue"
     ];
     goto end;
 }
@@ -90,29 +80,19 @@ if (mysqli_num_rows($emailcheck) > 0) {
 }
 
 $doctorId = 'DOCTOR' . date("Ymdhis");
-$hashPassword=md5($password);
+
 
 mysqli_query($conn, "INSERT INTO `doctor_tab`
-    ( `doctor_id`, `doctor_name`, `email_address`, `phone`,`specialist`, `status_id`, `password`, `department_id`, `created_at`, `updated_at`) VALUES
-    ('$doctorId', '$name','$emailAddress', '$phone','$specialist', '$statusId', '$hashPassword', '$departmentId', NOW(), NOW())") or die(mysqli_error($conn));
+    ( `doctor_id`, `doctor_name`, `email_address`, `phone`,`specialist_id`, `status_id`, `department_id`, `created_at`, `updated_at`) VALUES
+    ('$doctorId', '$doctorName','$emailAddress', '$phone','$specialistId', '$statusId', '$departmentId', NOW(), NOW())") or die(mysqli_error($conn));
 
-$createDoctorQuery = mysqli_query($conn, "SELECT doctor_tab.*, department_tab.department_name, status_tab.status_name FROM doctor_tab, department_tab, status_tab WHERE doctor_tab.department_id = department_tab.department_id AND doctor_tab.status_id = status_tab.status_id AND doctor_tab.email_address = '$emailAddress'") or die(mysqli_error($conn));
-$doctorData = mysqli_fetch_assoc($createDoctorQuery);
+$createdoctorQuery = mysqli_query($conn, "SELECT doctor_tab.*, department_tab.department_name, status_tab.status_name FROM doctor_tab, department_tab, status_tab WHERE doctor_tab.department_id = department_tab.department_id AND doctor_tab.status_id = status_tab.status_id AND doctor_tab.email_address = '$emailAddress'") or die(mysqli_error($conn));
+$doctorData = mysqli_fetch_assoc($createdoctorQuery);
 
 $response = [
     'success' => true,
     'message' => "DOCTOR CREATED SUCCESSFUL",
-    'data' => ['doctorId' => $doctorData['doctor_id'],
-        'name' => $doctorData['doctor_name'],
-        'emailAddress' => $doctorData['email_address'],
-        'phone' => $doctorData['phone'],
-        'statusId' => $doctorData['status_id'],
-        'statusName' => $doctorData['status_name'],
-        'password' => $doctorData['password'],
-        'createdAt' => $doctorData['created_at'],
-        'updatedAt' => $doctorData['updated_at']
-
-    ]
+  
 ];
 
 end:

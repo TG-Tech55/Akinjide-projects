@@ -1,0 +1,12 @@
+$kind: http-request
+url: localhost/Akinjide-projects/clincore.com/admin/doctor/delete-doctor.php
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: doctorId
+      value: DOCTOR20261014034042
+      description: ""
+      disabled: false
+order: 4283446846859188

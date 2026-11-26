@@ -1,0 +1,7 @@
+$kind: http-request
+url: localhost/Akinjide-projects/clincore.com/patient/patient sign-up/patient-create.php
+method: POST
+body:
+  type: formdata
+  content: []
+order: 1791352133328

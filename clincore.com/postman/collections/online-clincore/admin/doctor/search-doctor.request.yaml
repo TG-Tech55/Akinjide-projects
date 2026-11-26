@@ -1,0 +1,12 @@
+$kind: http-request
+url: https://clincore.niitwebdev.com.ng/clincore-api/admin/doctor/search-doctor.php
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: searchContent
+      value: DOCTOR20260928041445
+      description: ""
+      disabled: false
+order: 4397720570255529

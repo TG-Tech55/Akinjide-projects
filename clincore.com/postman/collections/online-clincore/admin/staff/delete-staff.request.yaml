@@ -1,0 +1,12 @@
+$kind: http-request
+url: https://clincore.niitwebdev.com.ng/clincore-api/admin/staff/delete-staff.php
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: staffId
+      value: STAFF20261014032701
+      description: ""
+      disabled: false
+order: 4034185943456467

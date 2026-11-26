@@ -1,0 +1,17 @@
+$kind: http-request
+url: https://clincore.niitwebdev.com.ng/clincore-api/admin/auth/sign-in.php
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: emailAddress
+      value: akinpeluakinjide74@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: "12345678"
+      description: ""
+      disabled: false
+order: 1790161536183

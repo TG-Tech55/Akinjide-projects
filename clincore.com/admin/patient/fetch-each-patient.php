@@ -42,10 +42,10 @@ $patientData = mysqli_fetch_assoc($createPatientQuery);
 
 $response = [
     'success' => true,
-    'message' => "STAFF CREATED SUCCESSFUL",
+    'message' => "PATIENT FETCH SUCCESSFUL",
     'data' => [
         'patientId' => $patientData['patient_id'],
-        'name' => $patientData['name'],
+        'name' => $patientData['patient_name'],
         'emailAddress' => $patientData['email_address'],
         'phone' => $patientData['phone'],
         'address' => $patientData['address'],

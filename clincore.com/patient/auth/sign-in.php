@@ -32,8 +32,9 @@ if ($password == '') {
     goto end;
 }
 
+$hashedpassword = md5($password);
 
-$loginQuery = mysqli_query($conn, "SELECT * FROM user_tab WHERE `email_address` = '$emailAddress' AND  `password` = '$password'") or die(mysqli_error($conn));
+$loginQuery = mysqli_query($conn, "SELECT * FROM patient_tab WHERE `email_address` = '$emailAddress' AND  `password` = '$password'") or die(mysqli_error($conn));
 
 if (mysqli_num_rows($loginQuery) == 0) {
     $response = [
@@ -43,23 +44,22 @@ if (mysqli_num_rows($loginQuery) == 0) {
     goto end;
 }
 
-$loginQuery = mysqli_query($conn, "SELECT user_tab.*, status_tab.status_name FROM user_tab, status_tab WHERE user_tab.status_id = status_tab.status_id AND user_tab.email_address = '$emailAddress' AND user_tab.password = '$password'") or die(mysqli_error($conn));
-$userData = mysqli_fetch_assoc($loginQuery);
+$loginQuery = mysqli_query($conn, "SELECT patient_tab.*, status_tab.status_name FROM patient_tab, status_tab WHERE patient_tab.status_id = status_tab.status_id AND patient_tab.email_address = '$emailAddress' AND patient_tab.password = '$password'") or die(mysqli_error($conn));
+$patientData = mysqli_fetch_assoc($loginQuery);
 
 
 $response = [
     'success' => true,
     'message' => "LOGIN SUCCESSFUL",
     'data' => [
-        'userId' => $userData['user_id'],
-        'firstName' => $userData['first_name'],
-        'lastName' => $userData['last_name'],
-        'emailAddress' => $userData['email_address'],
-        'phoneNumber' => $userData['phone'],
-        'statusId' => $userData['status_id'],
-        'statusName' => $userData['status_name'],
-        'createdAt' => $userData['created_at'],
-        'updatedAt' => $userData['updated_at']
+        'patientId' => $patientData['patient_id'],
+        'patientName' => $patientData['patient_name'],
+        'emailAddress' => $patientData['email_address'],
+        'phone' => $patientData['phone'],
+        'statusId' => $patientData['status_id'],
+        'statusName' => $patientData['status_name'],
+        'createdAt' => $patientData['created_at'],
+        'updatedAt' => $patientData['updated_at']
     ]
 ];
 

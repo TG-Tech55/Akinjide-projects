@@ -2,9 +2,9 @@
 
 <?php
 //DECLERATION OF VARIABLE 
-$fetchALLDoctorQuery = mysqli_query($conn, "SELECT * FROM doctor_tab") or die(mysqli_error($conn));
+$fetchALLdoctorQuery = mysqli_query($conn, "SELECT * FROM doctor_tab") or die(mysqli_error($conn));
 
-if (mysqli_num_rows($fetchALLDoctorQuery) == 0) {
+if (mysqli_num_rows($fetchALLdoctorQuery) == 0) {
   $response = [
     'success' => false,
     'message' => 'DOCTOR NOT FOUND'
@@ -12,7 +12,7 @@ if (mysqli_num_rows($fetchALLDoctorQuery) == 0) {
   goto end;
 }
 
-while ($fetchdata = mysqli_fetch_all($fetchALLDoctorQuery, MYSQLI_ASSOC)) {
+while ($fetchdata = mysqli_fetch_all($fetchALLdoctorQuery, MYSQLI_ASSOC)) {
   $response = [
     'success' => true,
     'mesagge' => "DOCTOR FETCH SUCCESSFULLY",

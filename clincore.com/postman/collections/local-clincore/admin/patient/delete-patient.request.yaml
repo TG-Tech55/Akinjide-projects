@@ -1,0 +1,12 @@
+$kind: http-request
+url: localhost/Akinjide-projects/clincore.com/admin/patient/delete-patient.php
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: patientId
+      value: PATIENT20261015041307
+      description: ""
+      disabled: false
+order: 4402445638703326

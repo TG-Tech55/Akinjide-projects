@@ -1,0 +1,12 @@
+$kind: http-request
+url: https://clincore.niitwebdev.com.ng/clincore-api/admin/patient/search-patient.php
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: searchContent
+      value: PATIENT20260928042232
+      description: ""
+      disabled: false
+order: 4440427250892660

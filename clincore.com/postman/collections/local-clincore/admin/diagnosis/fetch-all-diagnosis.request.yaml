@@ -1,0 +1,7 @@
+$kind: http-request
+url: localhost/Akinjide-projects/clincore.com/admin/diagnosis/fetch-all-diagnosis.php
+method: POST
+body:
+  type: formdata
+  content: []
+order: 3825831217032536

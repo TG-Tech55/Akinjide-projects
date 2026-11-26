@@ -3,12 +3,13 @@
 <?php
 // DECLERATION OF VARIABLE
 
-$name = trim($_POST['name']);
+$departmentName = trim($_POST['departmentName']);
 $describtion = trim($_POST['describtion']);
+$picture = ($_FILES['picture']);
 $statusId = trim($_POST['statusId']);
 
 
-if ($name == '') {
+if ($departmentName == '') {
     $response = [
         'success' => false,
         'message' => "DEPARTMENT NAME IS REQUIRED, Kindly fill in the department name to continue"
@@ -24,6 +25,14 @@ if ($describtion == '') {
     goto end;
 }
 
+if ($picture == '') {
+    $response = [
+        'success' => false,
+        'message' => "PICTURE FILE IS REQUIRED, Kindly upload file to continue"
+    ];
+    goto end;
+}
+
 if ($statusId == '') {
     $response = [
         'success' => false,
@@ -33,7 +42,7 @@ if ($statusId == '') {
 }
 
 
-$Namecheck = mysqli_query($conn, "SELECT * FROM department_tab WHERE department_name = '$name'") or die(mysqli_error($conn));
+$Namecheck = mysqli_query($conn, "SELECT * FROM department_tab WHERE department_name = '$departmentName'") or die(mysqli_error($conn));
 if (mysqli_num_rows($Namecheck) > 0) {
     $response = [
         "success" => false,
@@ -46,11 +55,11 @@ $departmentId = 'DEPARTMENT' . date("Ymdhis");
 
 
 mysqli_query($conn, "INSERT INTO `department_tab`
-    ( `department_id`, `department_name`, `describtion`, `status_id`, `created_at`, `updated_at`) VALUES
-    ('$departmentId', '$name','$describtion', '$statusId', NOW(), NOW())") or die(mysqli_error($conn));
+    ( `department_id`, `department_name`, `describtion`,`picture`, `status_id`, `created_at`, `updated_at`) VALUES
+    ('$departmentId', '$departmentName','$describtion', '$picture', '$statusId', NOW(), NOW())") or die(mysqli_error($conn));
 
-$createDepartmentQuery = mysqli_query($conn, "SELECT department_tab.*, status_tab.status_id FROM department_tab, status_tab WHERE department_tab.status_id = status_tab.status_id AND department_tab.department_name = '$name'") or die(mysqli_error($conn));
-$departmentData = mysqli_fetch_assoc($createDepartmentQuery);
+$createdepartmentQuery = mysqli_query($conn, "SELECT department_tab.*, status_tab.status_id FROM department_tab, status_tab WHERE department_tab.status_id = status_tab.status_id AND department_tab.department_name = '$departmentName'") or die(mysqli_error($conn));
+$departmentData = mysqli_fetch_assoc($createdepartmentQuery);
 
 $response = [
     'success' => true,

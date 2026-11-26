@@ -1,0 +1,12 @@
+$kind: http-request
+url: localhost/Akinjide-projects/clincore.com/admin/staff/search-staff.php
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: searchContent
+      value: STAFF20261014031410
+      description: ""
+      disabled: false
+order: 4478038587225982

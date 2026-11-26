@@ -1,7 +1,0 @@
-$kind: http-request
-url: localhost/Akinjide-projects/clincore.com/admin/auth/sign-in.php
-method: POST
-body:
-  type: formdata
-  content: []
-order: 1790161536183

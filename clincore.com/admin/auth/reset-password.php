@@ -61,21 +61,31 @@ if ($newPassword != $confirmPassword) {
     goto end;
 }
 
-$otpCheck = mysqli_query($conn, "SELECT * FROM user_tab WHERE email = '$emailAddress' AND reset_otp = '$resetOtp' LIMIT 1") or die(mysqli_error($conn));
+$otpCheck = mysqli_query($conn, "SELECT * FROM staff_tab WHERE email_address = '$emailAddress' LIMIT 1") or die(mysqli_error($conn));
 if (mysqli_num_rows($otpCheck) == 0) {
 
     $response = [
         'success' => false,
-        'message' => "INVALID RESET OTP! Kindly check your details and try again"
+        'message' => "STAFF NOT FOUND! Kindly contact adminstrator for help."
+    ];
+    goto end;
+}
+
+$otpCheck = mysqli_query($conn, "SELECT * FROM staff_tab WHERE email_address = '$emailAddress' AND reset_otp = '$resetOtp' LIMIT 1") or die(mysqli_error($conn));
+if (mysqli_num_rows($otpCheck) == 0) {
+
+    $response = [
+        'success' => false,
+        'message' => "INVALID RESET OTP! Kindly check your otp code and try again"
     ];
     goto end;
 }
 
 $userData = mysqli_fetch_assoc($otpCheck);
-$userId = $userData['user_id'];
+$staffId = $userData['staff_id'];
 $hashedPassword = md5($newPassword);
 
-mysqli_query($conn, "UPDATE user_tab SET `password`='$hashedPassword', reset_otp=0, updated_at=NOW() WHERE user_id = '$userId'") or die(mysqli_error($conn));
+mysqli_query($conn, "UPDATE staff_tab SET `password`='$hashedPassword', reset_otp=0, updated_at=NOW() WHERE staff_id = '$staffId'") or die(mysqli_error($conn));
 
 $response = [
     'success' => true,

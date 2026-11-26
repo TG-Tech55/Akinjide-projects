@@ -2,10 +2,10 @@
 
 <?php
 
-$doctorId = trim($_POST['doctor_Id']);
+$doctorId = trim($_POST['doctorId']);
 
-$checkDoctorQuery = mysqli_query($conn, "SELECT * FROM doctor_tab WHERE doctor_id = '$doctorId'") or die(mysqli_error($conn));
-if (mysqli_num_rows($checkDoctorQuery) == 0) {
+$checkdoctorQuery = mysqli_query($conn, "SELECT * FROM doctor_tab WHERE doctor_id = '$doctorId'") or die(mysqli_error($conn));
+if (mysqli_num_rows($checkdoctorQuery) == 0) {
     $response = [
         'success' => false,
         'message' => 'THE DOCTOR NOT FOUND'

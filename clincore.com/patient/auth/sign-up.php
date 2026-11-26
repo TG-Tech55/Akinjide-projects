@@ -2,12 +2,13 @@
 
 <?php
 // decleration of variable
-$name = trim($_POST['name']);
+$patientName = trim($_POST['patientName']);
 $emailAddress = trim($_POST['emailAddress']);
-$phone = $_POST['address'];
+$password = $_POST['password'];
+$phone = $_POST['phone'];
 $statusId =1;
 
-if($name == ''){
+if($patientName == ''){
     $response = [
         'success' => false,
         'message' => "FULL NAME IS REQUIRED. KINDLY FILL IN THE full name to continue",
@@ -23,6 +24,14 @@ if($emailAddress == ''){
     goto end;
 }
 
+if ($password == '') {
+    $response = [
+        'success' => false,
+        'message' => "PASSWORD IS REQUIRED, Kindly fill in the password to continue"
+    ];
+    goto end;
+}
+
 if($phone == ''){
     $response = [
         'success' => false,
@@ -31,14 +40,15 @@ if($phone == ''){
     goto end;
 }
 
-$userId ='USER' . date("ymdhis");
+$patientId ='PATIENT' . date("ymdhis");
+$hashPassword=md5($password);
 
 $response =[
     'success' => true,
-    'message' => "USER REGISTRATION SUCCESSFULLY!",
+    'message' => "PATIENT REGISTRATION SUCCESSFULLY!",
     'data' => [
-        'userId' => $userId,
-        'name' => $name,
+        'patientId' => $patientId,
+        'patientName' => $patientName,
         'phone' => $phone,
     ]
 ];

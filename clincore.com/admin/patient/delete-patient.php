@@ -2,7 +2,7 @@
 
 <?php
 
-$patientId = trim($_POST['patient_Id']);
+$patientId = trim($_POST['patientId']);
 
 $checkPatientQuery = mysqli_query($conn, "SELECT * FROM patient_tab WHERE patient_id = '$patientId'") or die(mysqli_error($conn));
 if (mysqli_num_rows($checkPatientQuery) == 0) {

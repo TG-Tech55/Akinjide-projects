@@ -1,0 +1,4 @@
+$kind: http-request
+url: localhost/Akinjide-projects/clincore.com/patient/patient-create.php
+method: POST
+order: 4411033943635666

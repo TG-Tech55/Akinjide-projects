@@ -1,0 +1,7 @@
+$kind: http-request
+url: https://clincore.niitwebdev.com.ng/clincore-api/admin/patient/fetch-all-patient.php
+method: POST
+body:
+  type: formdata
+  content: []
+order: 1792855657467146

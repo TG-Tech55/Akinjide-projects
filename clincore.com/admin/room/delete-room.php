@@ -2,7 +2,7 @@
 
 <?php
 
-$roomId = trim($_POST['room_Id']);
+$roomId = trim($_POST['roomId']);
 
 $checkRoomQuery = mysqli_query($conn, "SELECT * FROM room_tab WHERE room_id = '$roomId'") or die(mysqli_error($conn));
 if (mysqli_num_rows($checkRoomQuery) == 0) {

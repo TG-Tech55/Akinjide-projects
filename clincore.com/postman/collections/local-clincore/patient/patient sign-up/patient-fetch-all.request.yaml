@@ -1,0 +1,7 @@
+$kind: http-request
+url: localhost/Akinjide-projects/clincore.com/patient/patient sign-up/patient-fetch-all.php
+method: POST
+body:
+  type: formdata
+  content: []
+order: 4149925036194541
